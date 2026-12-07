@@ -2,17 +2,12 @@ using TankWars.Map;
 
 namespace TankWars.Factories
 {
-    public class EarthMapFactory : IMapFactory
+    public class EarthMapFactory : BaseMapFactory
     {
-        protected readonly ITerrainGenerator _terrainGenerator;
-
         public EarthMapFactory(ITerrainGenerator terrainGenerator)
-        {
-            _terrainGenerator = terrainGenerator
-                ?? throw new ArgumentNullException(nameof(terrainGenerator));
-        }
+            : base(terrainGenerator) { }
 
-        public IMap CreateMap(int width, int maxHeight)
+        public override IMap CreateMap(int width, int maxHeight)
         {
             int[] heights = _terrainGenerator.GenerateTerrain(width, maxHeight);
             return new EarthMap(heights, maxHeight);

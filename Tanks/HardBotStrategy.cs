@@ -1,34 +1,28 @@
 namespace TankWars.Tanks
 {
-    public class HardBotStrategy : IBotStrategy
+    public class HardBotStrategy : BaseBotStrategy
     {
-        protected readonly Random _random = new Random();
-
-        public void ExecuteTurn(BotTank bot, ITank opponent)
+        public override void ExecuteTurn(BotTank bot, ITank opponent)
         {
-            MoveRandomly(bot, opponent);
+            MoveRandomly(bot, opponent, 1, 8);
             (int angle, int power) = FindBestShot(bot, opponent);
             bot.Attack(angle, power);
         }
 
-        protected void MoveRandomly(BotTank bot, ITank opponent)
-        {
-            bool canLeft = bot.X > bot.MinX;
-            bool canRight = bot.X < bot.MaxX;
-            if (!canLeft && !canRight) return;
-            bool moveRight = canRight && (!canLeft || _random.Next(2) == 0);
-            int available = moveRight ? bot.MaxX - bot.X : bot.X - bot.MinX;
-            int steps = _random.Next(1, Math.Min(8, available) + 1);
-            bot.MoveForStrategy(moveRight, steps, opponent);
-        }
-
-        protected (int angle, int power) FindBestShot(BotTank bot, ITank opponent)
+        protected (int angle, int power) FindBestShot(
+            BotTank bot, ITank opponent)
         {
             int bestAngle = 45;
             int bestPower = 50;
             double bestError = double.MaxValue;
             for (int angle = 10; angle <= 80; angle++)
-                SearchAngle(bot, opponent, angle, ref bestAngle, ref bestPower, ref bestError);
+                SearchAngle(
+                    bot,
+                    opponent,
+                    angle,
+                    ref bestAngle,
+                    ref bestPower,
+                    ref bestError);
             return (bestAngle, bestPower);
         }
 

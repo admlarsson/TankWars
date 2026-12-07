@@ -13,7 +13,10 @@ namespace TankWars.Factories
             _strategy = strategy;
         }
 
-        public override ITank CreateTank(IMap map, IWeapon weapon)
+        public override ITank CreateTank(
+            IMap map,
+            IWeaponFactory weaponFactory,
+            IAirBehavior airBehavior)
         {
             return new BotTank(
                 _startX,
@@ -21,7 +24,8 @@ namespace TankWars.Factories
                 _maxX,
                 _direction,
                 map,
-                weapon,
+                weaponFactory,
+                airBehavior,
                 _color,
                 _strategy);
         }

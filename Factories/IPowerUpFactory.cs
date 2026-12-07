@@ -7,9 +7,11 @@ namespace TankWars.Factories
     //
     // HUR: Vi använder IPowerUpFactory för att skapa olika power-ups.
     // RandomPowerUpFactory väljer slumpmässigt vilken power-up som skapas,
-    // medan LocationBasedPowerUpFactory använder X-koordinaten (x % 3)
-    // för att bestämma typen. Den valda fabriken skickas till GameSession,
-    // som använder CreatePowerUp() för att skapa power-ups under matchen.
+    // medan CycleBasedPowerUpFactory delar ut dem i en fast ordning:
+    // Heal, Shield, Boost och sedan om från början. Spelläget väljer
+    // fabrik i CreatePowerUpFactory(). Den valda fabriken skickas till
+    // GameSession, som använder CreatePowerUp() för att skapa power-ups
+    // under matchen utan att veta vilken regel som används.
     //
     // VARFÖR: Vi kan använda olika sätt att skapa power-ups utan att behöva
     // ändra logiken i GameSession. Det blir också enklare att lägga till

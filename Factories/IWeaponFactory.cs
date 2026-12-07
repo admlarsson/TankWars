@@ -5,16 +5,18 @@ namespace TankWars.Factories
     // FALL #9:
     // Vad: Factory Method Pattern (Vapen)
     //
-    // HUR: I WeaponMenu väljer spelaren vilken projektiltyp som ska användas.
-    // NormalWeaponFactory och ExplosiveWeaponFactory implementerar IWeaponFactory
-    // och har samma metod, Create(). Den valda fabriken skickas vidare till
-    // GameFactory, där den används för att skapa en projektil med spelarens
-    // valda flygbeteende.
+    // HUR: IWeaponFactory har factory-metoden Create(), som skapar en ny
+    // projektil med ett givet flygbeteende. NormalWeaponFactory skapar
+    // NormalBullet, ExplosiveWeaponFactory skapar ExplosiveBullet och
+    // RandomWeaponFactory slumpar mellan dem. Spelaren väljer fabrik i
+    // WeaponMenu och bottar får RandomWeaponFactory via spelläget.
+    // Tanken sparar sin fabrik och anropar Create() i Attack(), alltså
+    // skapas en ny projektil vid varje skott.
     //
-    // VARFÖR: Vi kan skapa olika projektiltyper genom samma metod utan att
-    // GameFactory behöver veta vilken konkret projektil som skapas.
-    // Det blir enklare att lägga till nya vapentyper utan att behöva
-    // ändra logiken som skapar vapnen.
+    // VARFÖR: Tanken vet inte vilken konkret projektil den skjuter, den
+    // ber bara sin fabrik om en ny. Eftersom projektilerna skapas under
+    // spelets gång kan en bot få olika projektiler skott för skott, och
+    // en ny vapentyp blir en ny fabrik utan att tanken behöver ändras.
     public interface IWeaponFactory
     {
         IWeapon Create(IAirBehavior behavior);

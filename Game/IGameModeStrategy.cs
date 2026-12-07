@@ -24,8 +24,8 @@ namespace TankWars.Game
         bool UsesBotPlayer2();
         ITankFactory CreatePlayer1TankFactory(IBotStrategy botStrategy);
         ITankFactory CreatePlayer2TankFactory(IBotStrategy botStrategy);
-        IWeapon CreatePlayer1Weapon(IWeaponFactory factory, IAirBehavior behavior);
-        IWeapon CreatePlayer2Weapon(IWeaponFactory factory, IAirBehavior behavior);
+        IWeaponFactory CreatePlayer1WeaponFactory(IWeaponFactory chosen);
+        IWeaponFactory CreatePlayer2WeaponFactory(IWeaponFactory chosen);
         IPowerUpFactory CreatePowerUpFactory();
         string GetPlayerName(bool isPlayer1);
     }

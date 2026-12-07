@@ -3,10 +3,14 @@ namespace TankWars.Tanks
     // FALL #5:
     // Vad: Strategy Pattern
     //
-    // HUR: Vi använder IBotStrategy för att styra hur bottarna spelar.
+    // HUR: IBotStrategy är strategin för hur en bot spelar sin tur.
     // EasyBotStrategy, MediumBotStrategy och HardBotStrategy har olika
-    // algoritmer för hur botten rör sig och skjuter. I BotDifficultyMenu
-    // väljs svårighetsgrad och strategin skickas via BotTankFactory
+    // algoritmer för hur botten siktar: Easy slumpar vinkel och kraft,
+    // Medium räknar ut kraften från avståndet och Hard provar alla
+    // kombinationer och väljer det skott som hamnar närmast.
+    // Förflyttningen är gemensam och ligger i den abstrakta
+    // BaseBotStrategy. I BotDifficultyMenu väljs 
+    // svårighetsgrad och strategin skickas via BotTankFactory
     // till BotTank, som använder den när det är bottens tur.
     //
     // VARFÖR: Vi kan ha olika svårighetsgrader utan att behöva skriva

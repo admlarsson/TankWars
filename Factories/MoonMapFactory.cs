@@ -1,19 +1,13 @@
-using System;
 using TankWars.Map;
 
 namespace TankWars.Factories
 {
-    public class MoonMapFactory : IMapFactory
+    public class MoonMapFactory : BaseMapFactory
     {
-        protected readonly ITerrainGenerator _terrainGenerator;
-
         public MoonMapFactory(ITerrainGenerator terrainGenerator)
-        {
-            _terrainGenerator = terrainGenerator
-                ?? throw new ArgumentNullException(nameof(terrainGenerator));
-        }
+            : base(terrainGenerator) { }
 
-        public IMap CreateMap(int width, int maxHeight)
+        public override IMap CreateMap(int width, int maxHeight)
         {
             int[] heights = _terrainGenerator.GenerateTerrain(width, maxHeight);
             return new MoonMap(heights, maxHeight);

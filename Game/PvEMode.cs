@@ -5,8 +5,6 @@ namespace TankWars.Game
 {
     public class PvEMode : IGameModeStrategy
     {
-        private readonly Random _random = new Random();
-
         public bool ShouldExit => false;
         public bool Player1ChoosesWeapon => true;
         public bool Player2ChoosesWeapon => false;
@@ -19,24 +17,13 @@ namespace TankWars.Game
         public ITankFactory CreatePlayer2TankFactory(IBotStrategy botStrategy) =>
             new BotTankFactory(2, botStrategy);
 
-        public IWeapon CreatePlayer1Weapon(IWeaponFactory factory, IAirBehavior behavior)
-        {
-            return factory.Create(behavior);
-        }
-
-        public IWeapon CreatePlayer2Weapon(IWeaponFactory factory, IAirBehavior behavior)
-        {
-            IWeaponFactory randomFactory = _random.Next(2) == 0
-                ? new NormalWeaponFactory()
-                : new ExplosiveWeaponFactory();
-            IAirBehavior randomBehavior = _random.Next(2) == 0
-                ? new GravityBehavior()
-                : new DropBehavior();
-            return randomFactory.Create(randomBehavior);
-        }
+        public IWeaponFactory CreatePlayer1WeaponFactory(IWeaponFactory chosen) =>
+            chosen;
+        public IWeaponFactory CreatePlayer2WeaponFactory(IWeaponFactory chosen) =>
+            new RandomWeaponFactory();
 
         public IPowerUpFactory CreatePowerUpFactory() => 
-            new LocationBasedPowerUpFactory();
+            new CycleBasedPowerUpFactory();
 
         public string GetPlayerName(bool isPlayer1) => 
             isPlayer1 ? "Spelare 1" : "Datorn";

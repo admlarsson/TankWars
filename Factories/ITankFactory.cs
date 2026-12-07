@@ -5,8 +5,9 @@ namespace TankWars.Factories
 {
     public interface ITankFactory
     {
-        ITank CreateTank( 
-            IMap map, 
-            IWeapon weapon);
+        ITank CreateTank(
+            IMap map,
+            IWeaponFactory weaponFactory,
+            IAirBehavior airBehavior);
     }
 }

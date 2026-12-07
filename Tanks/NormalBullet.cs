@@ -19,7 +19,7 @@ namespace TankWars.Tanks
                 Console.Write(" "); 
             }
             if (hitTank is not null) DealDamage(hitTank, map);
-            else DealAreaDamage(x, map, 0);
+            else return;
         }
     }
 }

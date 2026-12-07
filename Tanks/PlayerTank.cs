@@ -1,3 +1,4 @@
+using TankWars.Factories;
 using TankWars.Map;
 
 namespace TankWars.Tanks
@@ -10,11 +11,12 @@ namespace TankWars.Tanks
             int maxX, 
             int direction, 
             IMap map, 
-            IWeapon weapon,
+            IWeaponFactory weaponFactory,
+            IAirBehavior airBehavior,
             ConsoleColor color) 
-            : base(startX, minX, maxX, direction, map, weapon)
+            : base(startX, minX, maxX, direction, map,
+                weaponFactory, airBehavior, color)
         {
-            _color = color;
         }
 
         public override bool ExecuteAutomatedTurn(ITank opponent)

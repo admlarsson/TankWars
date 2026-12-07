@@ -1,3 +1,4 @@
+using TankWars.Factories;
 using TankWars.Map;
 
 namespace TankWars.Tanks
@@ -9,12 +10,13 @@ namespace TankWars.Tanks
         public int Y { get; protected set; }
         public int HP { get; protected set; }
         public IMap Map { get; }
-        private readonly IWeapon _weapon;
+        protected readonly IWeaponFactory _weaponFactory;
+        protected readonly IAirBehavior _airBehavior;
 
         private readonly int _minX;
         private readonly int _maxX;
         protected readonly int _direction;
-        protected ConsoleColor _color;
+        protected readonly ConsoleColor _color;
 
         public int MinX => _minX;
         public int MaxX => _maxX;
@@ -28,14 +30,18 @@ namespace TankWars.Tanks
             int maxX, 
             int direction, 
             IMap map, 
-            IWeapon weapon)
+            IWeaponFactory weaponFactory,
+            IAirBehavior airBehavior,
+            ConsoleColor color)
         {
             HP = MaxHP;
             _minX = minX; 
             _maxX = maxX; 
             _direction = direction; 
             Map = map;
-            _weapon = weapon;
+            _weaponFactory = weaponFactory;
+            _airBehavior = airBehavior;
+            _color = color;
             SetPosition(startX); 
         }
 
@@ -92,7 +98,8 @@ namespace TankWars.Tanks
             int damageBonus = _boostNextShot ? 10 : 0;
             _boostNextShot = false;
 
-            _weapon.Fire(X, Y, power, actualAngle, Map, damageBonus);
+            IWeapon weapon = _weaponFactory.Create(_airBehavior);
+            weapon.Fire(X, Y, power, actualAngle, Map, damageBonus);
         }
 
         public void Heal(int amount)
@@ -119,10 +126,7 @@ namespace TankWars.Tanks
             _shieldActive = true;
         }
 
-        public virtual bool ExecuteAutomatedTurn(ITank opponent)
-        {
-            return false;
-        }
+        public abstract bool ExecuteAutomatedTurn(ITank opponent);
 
         public void Draw()
             {

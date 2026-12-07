@@ -1,3 +1,4 @@
+using TankWars.Factories;
 using TankWars.Map;
 
 namespace TankWars.Tanks
@@ -12,12 +13,13 @@ namespace TankWars.Tanks
             int maxX, 
             int direction, 
             IMap map, 
-            IWeapon weapon,
+            IWeaponFactory weaponFactory,
+            IAirBehavior airBehavior,
             ConsoleColor color,
             IBotStrategy strategy)
-            : base(startX, minX, maxX, direction, map, weapon)
+            : base(startX, minX, maxX, direction, map,
+                weaponFactory, airBehavior, color)
         {
-            _color = color;
             _strategy = strategy ?? throw new ArgumentNullException(nameof(strategy));
         }
 
@@ -33,7 +35,7 @@ namespace TankWars.Tanks
                 MoveAndRenderStep(moveRight, i, steps, opponent);
         }
 
-        public void MoveAndRenderStep(
+        protected void MoveAndRenderStep(
             bool moveRight, 
             int step, 
             int steps, 
@@ -45,7 +47,7 @@ namespace TankWars.Tanks
             RenderMovementStatus(step, steps, opponent);
         }
 
-        public void RenderMovementStatus(int step, int steps, ITank opponent)
+        protected void RenderMovementStatus(int step, int steps, ITank opponent)
         {
             Console.Clear();
             Map.Draw();

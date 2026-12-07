@@ -15,9 +15,9 @@ namespace TankWars.Game
             throw UnsupportedOperation();
         public ITankFactory CreatePlayer2TankFactory(IBotStrategy botStrategy) =>
             throw UnsupportedOperation();
-        public IWeapon CreatePlayer1Weapon(IWeaponFactory factory, IAirBehavior behavior) =>
+        public IWeaponFactory CreatePlayer1WeaponFactory(IWeaponFactory chosen) =>
             throw UnsupportedOperation();
-        public IWeapon CreatePlayer2Weapon(IWeaponFactory factory, IAirBehavior behavior) =>
+        public IWeaponFactory CreatePlayer2WeaponFactory(IWeaponFactory chosen) =>
             throw UnsupportedOperation();
         public IPowerUpFactory CreatePowerUpFactory() => 
             throw UnsupportedOperation();

@@ -17,15 +17,10 @@ namespace TankWars.Game
         public ITankFactory CreatePlayer2TankFactory(IBotStrategy botStrategy) =>
             new PlayerTankFactory(2);
 
-        public IWeapon CreatePlayer1Weapon(IWeaponFactory factory, IAirBehavior behavior)
-        {
-            return factory.Create(behavior);
-        }
-
-        public IWeapon CreatePlayer2Weapon(IWeaponFactory factory, IAirBehavior behavior)
-        {
-            return factory.Create(behavior);
-        }
+        public IWeaponFactory CreatePlayer1WeaponFactory(IWeaponFactory chosen) =>
+            chosen;
+        public IWeaponFactory CreatePlayer2WeaponFactory(IWeaponFactory chosen) =>
+            chosen;
 
         public IPowerUpFactory CreatePowerUpFactory() => new RandomPowerUpFactory();
 

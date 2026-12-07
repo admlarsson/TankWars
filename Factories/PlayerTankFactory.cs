@@ -8,7 +8,10 @@ namespace TankWars.Factories
         public PlayerTankFactory(int playerNumber)
             : base(playerNumber){ }
 
-        public override ITank CreateTank(IMap map, IWeapon weapon)
+        public override ITank CreateTank(
+            IMap map,
+            IWeaponFactory weaponFactory,
+            IAirBehavior airBehavior)
         {
             return new PlayerTank(
                 _startX,
@@ -16,7 +19,8 @@ namespace TankWars.Factories
                 _maxX,
                 _direction,
                 map,
-                weapon,
+                weaponFactory,
+                airBehavior,
                 _color);
         }
     }
