@@ -22,8 +22,8 @@ namespace TankWars.Map
         {
             DrawFrame();
             DrawDecorations();
-            DrawPowerUps();
-            DrawTanks();
+            PowerUps.DrawAll();
+            Tanks.DrawAll();
             DrawPowerUpLegend();
             Console.ResetColor();
         }
@@ -71,34 +71,9 @@ namespace TankWars.Map
             Console.WriteLine("║");
         }
 
-        protected void DrawTanks()
-        {
-            foreach(ITank tank in Tanks.All)
-            {
-                tank.Draw();
-            }
-        }
-
-        protected void DrawPowerUps()
-        {
-            foreach (IPowerUp powerUp in PowerUps.All)
-            {
-                powerUp.Draw();
-            }
-        }
-
         public void CheckPowerUpPickup(ITank tank)
         {
-            IPowerUp? collected = null;
-
-            foreach(IPowerUp powerUp in PowerUps.All)
-            {
-                if(powerUp.GetX() == tank.X && powerUp.GetY() == tank.Y)
-                {
-                    collected = powerUp;
-                    break;
-                }
-            }
+            IPowerUp? collected = PowerUps.FindAt(tank.X, tank.Y);
 
             if(collected is null) return;
             collected.ApplyEffect(tank);

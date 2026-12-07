@@ -58,7 +58,7 @@ namespace TankWars.Tanks
             return actualDamage;
         }
 
-        public bool IsHitAt(int projectileX, int projectileY)
+        public bool IsAt(int projectileX, int projectileY)
         {
             int tankLeft = Math.Max(0, X - 1);
             int projectileColumn = projectileX + 1;

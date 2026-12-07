@@ -16,8 +16,7 @@ namespace TankWars.Items
             _mapHeight = mapHeight;
         }
 
-        public int GetX() => _x;
-        public int GetY() => _y;
+        public bool IsAt(int x, int y) => x == _x && y == _y;
         public abstract void Draw();
         public abstract void ApplyEffect(ITank tank);
 

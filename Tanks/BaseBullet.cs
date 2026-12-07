@@ -91,13 +91,10 @@ namespace TankWars.Tanks
 
         protected bool CheckTankCollision(int x, int y, IMap map)
         {
-            foreach (ITank tank in map.Tanks.All)
-            {
-                if (!tank.IsHitAt(x, y)) continue;
-                Explode(x, y, map, tank);
-                return true;
-            }
-            return false;
+            ITank? hitTank = map.Tanks.FindAt(x, y);
+            if (hitTank is null) return false;
+            Explode(x, y, map, hitTank);
+            return true;
         }
 
         protected void DrawProjectile(int x, int y, IMap map)

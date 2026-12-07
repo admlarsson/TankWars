@@ -1,14 +1,10 @@
+using TankWars.Core;
 using TankWars.Tanks;
 
 namespace TankWars.Items
 {
-    public interface IPowerUp
+    public interface IPowerUp : IMapEntity
     {
-        int GetX();
-        int GetY();
-        
-        void Draw();
-
         void ApplyEffect(ITank tank);
     }
 }
